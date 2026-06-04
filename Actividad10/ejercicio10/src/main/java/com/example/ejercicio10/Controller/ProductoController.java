@@ -1,36 +1,36 @@
-package com.example.ejercicio10.Controller; // Define el paquete del controlador
+package com.example.ejercicio10.Controller; 
 
-import com.example.ejercicio10.Entity.Producto; // Importa la entidad Producto
-import com.example.ejercicio10.Service.ProductoService; // Importa el servicio
-import org.springframework.http.HttpStatus; // Importa códigos HTTP
-import org.springframework.http.ResponseEntity; // Permite construir respuestas HTTP completas
-import org.springframework.web.bind.annotation.GetMapping; // Mapea peticiones GET
-import org.springframework.web.bind.annotation.PostMapping; // Mapea peticiones POST
-import org.springframework.web.bind.annotation.RequestBody; // Lee el body del request
-import org.springframework.web.bind.annotation.RequestMapping; // Define la ruta base
-import org.springframework.web.bind.annotation.RestController; // Declara un controlador REST
+import com.example.ejercicio10.Entity.Producto; 
+import com.example.ejercicio10.Service.ProductoService; 
+import org.springframework.http.HttpStatus; 
+import org.springframework.http.ResponseEntity; 
+import org.springframework.web.bind.annotation.GetMapping; 
+import org.springframework.web.bind.annotation.PostMapping; 
+import org.springframework.web.bind.annotation.RequestBody; 
+import org.springframework.web.bind.annotation.RequestMapping; 
+import org.springframework.web.bind.annotation.RestController; 
 
-import java.util.List; // Tipo de dato para devolver listas
+import java.util.List;
 
-@RestController // Indica que este controlador devuelve JSON
-@RequestMapping("/api/productos") // Define la ruta base del recurso
-public class ProductoController { // Declara la clase controladora
+@RestController 
+@RequestMapping("/api/productos")
+public class ProductoController { 
 
-    private final ProductoService service; // Guarda una referencia al servicio
+    private final ProductoService service; 
 
-    public ProductoController(ProductoService service) { // Constructor para inyección de dependencias
-        this.service = service; // Asigna el servicio recibido por Spring
-    } // Cierra el constructor
+    public ProductoController(ProductoService service) { 
+        this.service = service; 
+    } 
 
-    @PostMapping // Mapea el endpoint POST /api/productos
-    public ResponseEntity<Producto> crear(@RequestBody Producto producto) { // Recibe un producto en JSON
-        Producto guardado = service.guardar(producto); // Guarda el producto usando el servicio
-        return ResponseEntity.status(HttpStatus.CREATED).body(guardado); // Devuelve 201 Created con el objeto guardado
-    } // Cierra el método crear
+    @PostMapping
+    public ResponseEntity<Producto> crear(@RequestBody Producto producto) { 
+        Producto guardado = service.guardar(producto); 
+        return ResponseEntity.status(HttpStatus.CREATED).body(guardado); 
+    }
 
-    @GetMapping // Mapea el endpoint GET /api/productos
-    public ResponseEntity<List<Producto>> listar() { // Devuelve la lista de productos
-        return ResponseEntity.ok(service.listarTodos()); // Retorna 200 OK con todos los productos
-    } // Cierra el método listar
+    @GetMapping 
+    public ResponseEntity<List<Producto>> listar() { 
+        return ResponseEntity.ok(service.listarTodos()); 
+    } 
 
-} // Cierra la clase ProductoController
+}

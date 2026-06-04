@@ -1,32 +1,31 @@
-package com.example.ejercicio10.Service; // Define el paquete del servicio
+package com.example.ejercicio10.Service;
 
-import com.example.ejercicio10.Entity.Producto; // Importa la entidad Producto
-import com.example.ejercicio10.Repository.ProductoRepository; // Importa el repositorio
-import org.springframework.stereotype.Service; // Marca la clase como servicio
-import org.springframework.transaction.annotation.Transactional; // Maneja transacciones
+import com.example.ejercicio10.Entity.Producto; 
+import com.example.ejercicio10.Repository.ProductoRepository;
+import org.springframework.stereotype.Service; 
+import org.springframework.transaction.annotation.Transactional; 
 
-import java.util.ArrayList; // Permite convertir Iterable en List
-import java.util.List; // Tipo List
+import java.util.ArrayList;
+import java.util.List;
 
-@Service // Declara esta clase como bean de tipo servicio
-@Transactional // Hace transaccionales las operaciones de la clase
-public class ProductoService { // Declara la capa de negocio
+@Service
+@Transactional 
+public class ProductoService {
 
-    private final ProductoRepository repo; // Guarda una referencia al repositorio
+    private final ProductoRepository repo; 
 
-    public ProductoService(ProductoRepository repo) { // Constructor para inyección de dependencias
-        this.repo = repo; // Asigna el repositorio recibido por Spring
-    } // Cierra el constructor
+    public ProductoService(ProductoRepository repo) {
+        this.repo = repo; 
+    } 
 
-    public Producto guardar(Producto producto) { // Método para guardar un producto
-        return repo.save(producto); // Guarda el producto en la base de datos
-    } // Cierra el método guardar
+    public Producto guardar(Producto producto) { 
+        return repo.save(producto); 
+    } 
 
-    @Transactional(readOnly = true) // Optimiza la consulta porque solo lee datos
-    public List<Producto> listarTodos() { // Método para listar todos los productos
-        List<Producto> productos = new ArrayList<>(); // Crea una lista vacía para copiar los datos
-        repo.findAll().forEach(productos::add); // Recorre el Iterable y agrega cada producto a la lista
-        return productos; // Devuelve la lista completa
-    } // Cierra el método listarTodos
-
-} // Cierra la clase ProductoService
+    @Transactional(readOnly = true) 
+    public List<Producto> listarTodos() {
+        List<Producto> productos = new ArrayList<>(); 
+        repo.findAll().forEach(productos::add); 
+        return productos; 
+    } 
+} 
